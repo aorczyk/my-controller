@@ -216,7 +216,6 @@ namespace myController {
     }
 
     export function onDataReceived(command: string) {
-
         let separatorIndex = command.indexOf("=")
 
         let commandName: string
@@ -231,6 +230,14 @@ namespace myController {
                 commandName = commandName.slice(1)
                 delete state.pressedKeys[commandName]
             } else if (commandName == "none") {
+                for (let pressedKey in state.pressedKeys) {
+                    if (state.pressedKeys[pressedKey]) {
+                        if (state.receivedCommands[pressedKey] === undefined) {
+                            state.commandQueue.push(pressedKey)
+                        }
+                        state.receivedCommands[pressedKey] = "0"
+                    }
+                }
                 state.pressedKeys = {}
             } else {
                 state.pressedKeys[commandName] = true

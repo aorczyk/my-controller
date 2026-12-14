@@ -112,6 +112,12 @@ myController.onCommandReceived(function () {
         }
     }
 
+    if (testCaseName == 'None releases held buttons') {
+        if (myController.buttonWasReleased("right")) {
+            output = "right released"
+        }
+    }
+
     if (testCaseName == 'Buttons - multiple times pressed') {
         if (myController.isButtonPressed("a")) {
             // Do someting time consuming.
@@ -244,6 +250,24 @@ testCases.forEach((test) => {
     basic.pause(50)
     myController.onDataReceived('!b')
     basic.pause(50)
+})();
+
+(function () {
+    testCaseCounter++;
+    testCaseName = 'None releases held buttons'
+    console.log(testCaseCounter + '. ' + testCaseName)
+
+    output = ''
+    myController.onDataReceived('right')
+    basic.pause(50)
+    myController.onDataReceived('none')
+    basic.pause(50)
+
+    let expect = 'right released'
+    control.assert(
+        output == expect,
+        `output: ${output}\nexpect: ${expect}`
+    )
 })();
 
 
